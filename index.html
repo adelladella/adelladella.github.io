@@ -1,304 +1,565 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Adella Putri | Portfolio</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-</head>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- ░░ CURSOR FOLLOWER ░░ -->
+      <div class="cursor-glow" id="cursorGlow"></div>
 
-<body>
-
-<div id="app">
-
-<!-- navbar -->
-<nav class="navbar navbar-expand-lg navbar-floating fixed-top">
-    <div class="container justify-content-between align-items-center">
-
-        <a class="navbar-brand fw-bold text-pink glow-brand">
-            Adella Putri
-        </a>
-
-        <button class="navbar-toggler"
-                data-bs-toggle="collapse"
-                data-bs-target="#navMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse justify-content-center" id="navMenu">
-            <ul class="navbar-nav gap-4">
-                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="#certificates">Certificates</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      <!-- ░░ NAVBAR ░░ -->
+      <nav
+        class="navbar navbar-expand-lg navbar-floating fixed-top"
+        id="mainNav"
+      >
+        <div class="container justify-content-between align-items-center">
+          <a class="navbar-brand brand-logo" href="#home">
+            <span class="brand-ap">AP</span>
+            <span class="brand-name">Adella Putri</span>
+          </a>
+          <button
+            class="navbar-toggler custom-toggler"
+            data-bs-toggle="collapse"
+            data-bs-target="#navMenu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <div
+            class="collapse navbar-collapse justify-content-end"
+            id="navMenu"
+          >
+            <ul class="navbar-nav gap-lg-4 gap-2 align-items-lg-center">
+              <li class="nav-item">
+                <a class="nav-link nav-pill" href="#home">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link nav-pill" href="#about">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link nav-pill" href="#certificates"
+                  >Certificates</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link nav-pill nav-pill-active" href="#contact"
+                  >Contact</a
+                >
+              </li>
             </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- ░░ HERO ░░ -->
+      <section id="home" class="hero-section">
+        <!-- floating petals / blobs -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <!-- sparkle dots -->
+        <div class="sparkles">
+          <span class="sp sp1">✦</span>
+          <span class="sp sp2">✿</span>
+          <span class="sp sp3">⋆</span>
+          <span class="sp sp4">✦</span>
+          <span class="sp sp5">✿</span>
+          <span class="sp sp6">˚</span>
         </div>
 
-    </div>
-</nav>
-
-
-<!-- hero  -->
-<section id="home" class="hero-section-modern text-center position-relative">
-
-    <div class="container">
-
-        <span class="badge bg-pink text-white mb-4 px-3 py-2 rounded-pill shadow">
-            ⋆｡‧˚ʚ Adella’s Portfolio ɞ˚‧｡⋆
-        </span>
-
-        <h1 class="display-3 fw-bold text-pink mb-3">
-            {{ nama }}
-        </h1>
-
-        <p class="lead text-muted mb-4">
-            Information Systems Student | Tech & Design Enthusiast
-        </p>
-
-        <button class="btn btn-hero-modern rounded-pill px-4"
-                @click="toggleGreeting">
-            Say Hello ✿
-        </button>
-
-        <transition name="fade">
-            <p v-if="greetingVisible"
-                class="mt-4 fw-semibold text-pink hero-greeting">
-                Welcome to my portfolio spaceᯓ★
-            </p>
-        </transition>
-
-        <!-- foto syanti -->
-        <div class="hero-image-wrapper mt-5">
-            <img src="images/adell.jpeg"
-                    class="hero-image-modern">
-        </div>
-
-    </div>
-
-</section>
-
-<!-- paling atas -->
-<section id="about" class="container my-5">
-
-    <h2 class="section-title text-center">About Me</h2>
-
-    <div class="card p-4 shadow-sm mb-5 glass-card">
-        <p>
-            Hi! I'm {{ nama }}, an Information Systems student passionate about technology development and digital design — welcome to my space.
-        </p>
-
-        <button class="btn btn-outline-pink mt-3"
-                @click="showAbout = !showAbout">
-            Toggle More Info
-        </button>
-
-        <p v-if="showAbout" class="mt-3">
-            I’m currently developing my skills in web and mobile development while deepening my understanding of information technology. I enjoy learning new things, exploring ideas, and continuously improving my abilities to contribute to meaningful digital solutions.
-        </p>
-    </div>
-
-
-    <!-- skillzz -->
-    <h4 class="mb-4 text-pink">Skills</h4>
-
-    <div class="mb-3" v-for="skill in skills" :key="skill.name">
-        <label class="fw-semibold">{{ skill.name }}</label>
-        <div class="progress">
-            <div class="progress-bar"
-                    role="progressbar"
-                    :style="{width: skill.level + '%'}">
-                {{ skill.level }}%
-            </div>
-        </div>
-    </div>
-
-
-    <!-- pengalaman -->
-    <h4 class="mt-5 mb-4 text-pink">Organizational Experience</h4>
-
-    <div class="timeline">
-        <div class="timeline-item"
-                v-for="exp in experiences"
-                :key="exp.title">
-            <h6 class="fw-bold">{{ exp.title }}</h6>
-            <small class="text-muted">{{ exp.subtitle }}</small>
-            <p class="mb-0">{{ exp.desc }}</p>
-        </div>
-    </div>
-
-
-    <!-- prowjeeecttzz -->
-    <h4 class="mt-5 mb-4 text-pink">Academic Projects</h4>
-
-    <div class="row g-4">
-        <div class="col-sm-12 col-md-6 col-lg-4"
-                v-for="project in projects"
-                :key="project.title">
-
-            <div class="card h-100 shadow project-card-modern">
-                <div class="card-body">
-                    <h6 class="fw-bold">{{ project.title }}</h6>
-                    <p class="small">{{ project.desc }}</p>
+        <div class="container position-relative z-2">
+          <div class="row align-items-center min-vh-100 py-5">
+            <!-- Text side -->
+            <div class="col-lg-6 hero-text-col order-2 order-lg-1">
+              <div class="hero-eyebrow mb-3">
+                <span class="eyebrow-pill">✦ Information Systems Student</span>
+              </div>
+              <h1 class="hero-title">
+                Hello, I'm<br />
+                <em class="hero-name">Adella Putri</em>
+              </h1>
+              <p class="hero-sub mt-3 mb-5">
+                Tech & Design Enthusiast — crafting beautiful digital
+                experiences that blend functionality with aesthetic.
+              </p>
+              <div class="hero-cta d-flex gap-3 flex-wrap">
+                <button
+                  class="btn btn-primary-custom rounded-pill px-4 py-2"
+                  @click="toggleGreeting"
+                >
+                  Say Hello ✿
+                </button>
+                <a
+                  href="#about"
+                  class="btn btn-ghost-custom rounded-pill px-4 py-2"
+                >
+                  View My Work ↓
+                </a>
+              </div>
+              <transition name="slide-fade">
+                <p v-if="greetingVisible" class="mt-4 hero-greeting-msg">
+                  ⋆｡‧˚ Welcome to my portfolio space ˚‧｡⋆
+                </p>
+              </transition>
+              <!-- mini stats -->
+              <div class="hero-stats mt-5 d-flex gap-4">
+                <div class="stat-item">
+                  <span class="stat-number">6+</span>
+                  <span class="stat-label">Projects</span>
                 </div>
-            </div>
-
-        </div>
-    </div>
-
-</section>
-
-
-<!-- sertifzz -->
-<section id="certificates" class="container my-5">
-
-    <h2 class="section-title text-center">Certificates</h2>
-
-    <div class="row g-4">
-        <div class="col-sm-12 col-md-6 col-lg-4"
-                v-for="cert in certificates"
-                :key="cert.title">
-
-            <div class="card shadow cert-card">
-                <img :src="cert.image" class="card-img-top">
-                <div class="card-body text-center">
-                    <h6>{{ cert.title }}</h6>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                  <span class="stat-number">3</span>
+                  <span class="stat-label">Organizations</span>
                 </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                  <span class="stat-number">5+</span>
+                  <span class="stat-label">Skills</span>
+                </div>
+              </div>
             </div>
 
+            <!-- Photo side -->
+            <div
+              class="col-lg-6 hero-photo-col order-1 order-lg-2 text-center mb-5 mb-lg-0"
+            >
+              <div class="photo-frame-wrapper">
+                <div class="photo-ring photo-ring-1"></div>
+                <div class="photo-ring photo-ring-2"></div>
+                <div class="photo-aura"></div>
+                <img
+                  src="images/adell.jpeg"
+                  class="hero-photo"
+                  alt="Adella Putri"
+                />
+                <div class="photo-badge-1 floating-badge">
+                  <span>✦ UI/UX</span>
+                </div>
+                <div class="photo-badge-2 floating-badge">
+                  <span>Web Dev ✿</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+        <!-- wave divider -->
+        <div class="hero-wave">
+          <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path
+              d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z"
+              fill="#fff8fb"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ░░ ABOUT ░░ -->
+      <section id="about" class="about-section py-5">
+        <div class="container">
+          <!-- About intro card -->
+          <div class="section-header text-center mb-5">
+            <span class="section-tag">⋆ Get to know me</span>
+            <h2 class="section-title">About Me</h2>
+          </div>
+
+          <div class="row g-5 align-items-center mb-6">
+            <div class="col-lg-5">
+              <div class="about-card">
+                <div class="about-card-accent"></div>
+                <p class="about-intro">
+                  Hi! I'm <strong>{{ nama }}</strong> — an Information Systems
+                  student with a passion for technology development and digital
+                  design.
+                </p>
+                <button
+                  class="btn btn-soft-pink mt-3"
+                  @click="showAbout = !showAbout"
+                >
+                  <span v-if="!showAbout">Read More ↓</span>
+                  <span v-else>Read Less ↑</span>
+                </button>
+                <transition name="expand">
+                  <p v-if="showAbout" class="mt-3 about-more">
+                    I'm currently developing my skills in web and mobile
+                    development while deepening my understanding of information
+                    technology. I enjoy learning new things, exploring ideas,
+                    and continuously improving my abilities to contribute to
+                    meaningful digital solutions.
+                  </p>
+                </transition>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <!-- Skills -->
+              <h4 class="subsection-title mb-4">Skills & Proficiency</h4>
+              <div class="skills-grid">
+                <div
+                  class="skill-item"
+                  v-for="skill in skills"
+                  :key="skill.name"
+                >
+                  <div class="d-flex justify-content-between mb-1">
+                    <span class="skill-name">{{ skill.name }}</span>
+                    <span class="skill-pct">{{ skill.level }}%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div
+                      class="skill-fill"
+                      :style="{width: skill.level + '%'}"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience Timeline -->
+          <div class="section-header text-center mb-5 mt-6">
+            <span class="section-tag">⋆ What I've done</span>
+            <h2 class="section-title">Organizational Experience</h2>
+          </div>
+
+          <div class="timeline-modern mb-6">
+            <div
+              class="timeline-modern-item"
+              v-for="(exp, index) in experiences"
+              :key="exp.title"
+            >
+              <div class="tm-number">{{ String(index+1).padStart(2,'0') }}</div>
+              <div class="tm-content">
+                <h6 class="tm-title">{{ exp.title }}</h6>
+                <span class="tm-sub">{{ exp.subtitle }}</span>
+                <p class="tm-desc mt-2">{{ exp.desc }}</p>
+              </div>
+              <div class="tm-dot"></div>
+            </div>
+          </div>
+
+          <!-- Projects -->
+          <div class="section-header text-center mb-5 mt-6">
+            <span class="section-tag">⋆ My work</span>
+            <h2 class="section-title">Academic Projects</h2>
+          </div>
+
+          <div class="row g-4">
+            <div
+              class="col-sm-12 col-md-6 col-lg-4"
+              v-for="(project, i) in projects"
+              :key="project.title"
+            >
+              <div
+                class="project-card"
+                :class="'project-card-color-' + (i % 3)"
+              >
+                <div class="project-card-num">
+                  {{ String(i+1).padStart(2,'0') }}
+                </div>
+                <h6 class="project-title">{{ project.title }}</h6>
+                <p class="project-desc">{{ project.desc }}</p>
+                <div class="project-arrow">→</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ░░ CERTIFICATES ░░ -->
+      <section id="certificates" class="certs-section py-5">
+        <div class="container">
+          <div class="section-header text-center mb-5">
+            <span class="section-tag">⋆ Achievements</span>
+            <h2 class="section-title">Certificates</h2>
+          </div>
+          <div class="row g-4 justify-content-center">
+            <div
+              class="col-sm-12 col-md-6 col-lg-4"
+              v-for="cert in certificates"
+              :key="cert.title"
+            >
+              <div class="cert-card-modern">
+                <div class="cert-img-wrap">
+                  <img :src="cert.image" :alt="cert.title" class="cert-img" />
+                  <div class="cert-overlay">
+                    <span class="cert-view">View ↗</span>
+                  </div>
+                </div>
+                <div class="cert-body">
+                  <div class="cert-icon">🎖</div>
+                  <h6 class="cert-name">{{ cert.title }}</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ░░ CONTACT ░░ -->
+      <section id="contact" class="contact-section py-5">
+        <div class="container">
+          <div class="section-header text-center mb-5">
+            <span class="section-tag">⋆ Let's connect</span>
+            <h2 class="section-title">Contact Me</h2>
+          </div>
+
+          <div class="row justify-content-center">
+            <div class="col-lg-7">
+              <div class="contact-card">
+                <div class="contact-card-deco"></div>
+
+                <form @submit.prevent="submitForm" novalidate>
+                  <div class="floating-input-group mb-4">
+                    <input
+                      type="text"
+                      class="floating-input"
+                      v-model="form.name"
+                      placeholder=" "
+                      required
+                      id="contactName"
+                    />
+                    <label for="contactName" class="floating-label"
+                      >Your Name</label
+                    >
+                  </div>
+
+                  <div class="floating-input-group mb-4">
+                    <textarea
+                      class="floating-input floating-textarea"
+                      v-model="form.message"
+                      placeholder=" "
+                      rows="5"
+                      required
+                      id="contactMsg"
+                    ></textarea>
+                    <label for="contactMsg" class="floating-label"
+                      >Your Message</label
+                    >
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="btn btn-send w-100 rounded-pill py-3"
+                  >
+                    Send Message ❤︎
+                  </button>
+                </form>
+
+                <transition name="slide-fade">
+                  <div v-if="formSubmitted" class="success-msg mt-4">
+                    <span class="success-icon">✨</span>
+                    <span
+                      >Thank you <strong>{{ lastSender }}</strong>! Your message
+                      has been received.</span
+                    >
+                  </div>
+                </transition>
+
+                <!-- social links -->
+                <div class="contact-socials mt-5 text-center">
+                  <p class="social-label">Find me on</p>
+                  <div class="d-flex justify-content-center gap-3 mt-2">
+                    <a
+                      href="https://www.instagram.com/aadllee?igsh=MXc0dDkxd3FpNzRjZA%3D%3D&utm_source=qr"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="social-btn"
+                    >
+                      <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a
+                      href="https://www.linkedin.com/in/adella-putri-8b90b6328 "
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="social-btn"
+                    >
+                      <i class="bi bi-linkedin"></i>
+                    </a>
+
+                    <a
+                      href="https://github.com/adelladella"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="social-btn"
+                    >
+                      <i class="bi bi-github"></i>
+                    </a>
+
+                    <a href="mailto:ad3llaputri99@gmail.com" class="social-btn">
+                      <i class="bi bi-envelope-fill"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ░░ FOOTER ░░ -->
+      <footer class="site-footer">
+        <div class="footer-blob"></div>
+        <div class="container position-relative z-2 py-5">
+          <div class="row align-items-center">
+            <div class="col-lg-4 text-center text-lg-start mb-4 mb-lg-0">
+              <span class="footer-brand">AP</span>
+              <p class="footer-tagline mt-2">Adella Putri</p>
+            </div>
+            <div class="col-lg-4 text-center mb-4 mb-lg-0">
+              <div class="footer-links d-flex justify-content-center gap-4">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#certificates">Certs</a>
+                <a href="#contact">Contact</a>
+              </div>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end">
+              <p class="footer-copy">
+                © 2026 Adella Putri<br /><small
+                  >Built with Bootstrap & Vue ✦</small
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
 
-</section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const { createApp } = Vue;
 
-
-<!-- ngirimin pesan -->
-<section id="contact" class="container my-5">
-
-    <h2 class="section-title text-center">Contact Me</h2>
-
-    <div class="card glass-card p-4 shadow-lg">
-
-        <form @submit.prevent="submitForm">
-
-            <div class="mb-3">
-                <label class="form-label">Your Name</label>
-                <input type="text"
-                        class="form-control"
-                        v-model="form.name"
-                        required>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">Message</label>
-                <textarea class="form-control"
-                            rows="4"
-                            v-model="form.message"
-                            required></textarea>
-            </div>
-
-            <button type="submit"
-                    class="btn bg-pink text-white rounded-pill px-4">
-                Send Message ❤︎
-            </button>
-
-        </form>
-
-        <div v-if="formSubmitted"
-                class="alert alert-success mt-4">
-            ✨ Thank you {{ lastSender }}! Your message has been received.
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- foooooterzz -->
-<footer class="text-center py-4 bg-pink text-white">
-    © 2026 Adella Putri | Built with Bootstrap & Vue ✦
-</footer>
-
-</div> 
-
-<script>
-const { createApp } = Vue
-
-createApp({
-    data() {
-        return {
+      createApp({
+        data() {
+          return {
             nama: "Adella Putri",
             greetingVisible: false,
             showAbout: false,
             formSubmitted: false,
             lastSender: "",
-
-            form: {
-                name: "",
-                message: ""
-            },
+            form: { name: "", message: "" },
 
             skills: [
-                { name: "Administrative & Documentation Management", level: 90 },
-                { name: "Data & Financial Management", level: 85 },
-                { name: "UI/UX Design (Figma, Canva)", level: 75 },
-                { name: "Video Editing (CapCut)", level: 80 },
-                { name: "Digital Systems & Technology Literacy", level: 70 }
+              { name: "Administrative & Documentation Management", level: 90 },
+              { name: "Data & Financial Management", level: 85 },
+              { name: "Video Editing (CapCut)", level: 80 },
+              { name: "UI/UX Design (Figma, Canva)", level: 75 },
+              { name: "Digital Systems & Technology Literacy", level: 70 },
             ],
 
             experiences: [
-                {
-                    title: "Laboratory Assistant — PTI(Pengantar Teknologi Informasi) 2025",
-                    subtitle: "PRAKTISI Sistem Informasi",
-                    desc: "Facilitated practical lab sessions, assisted students in understanding foundational IT concepts, and supported academic instruction during laboratory activities."
-                },
-                {
-                    title: "Department Secretary — RELACS, INFORSA 2025",
-                    subtitle: "Information System Association",
-                    desc: "Handled departmental administration, documentation, and supported internal and external coordination."
-                },
-                {
-                    title: "Treasurer — INFORSA Mengabdi 2025",
-                    subtitle: "University Organization",
-                    desc: "Managed budgeting, monitored expenses, and prepared financial reports for the program."
-                }
+              {
+                title: "Laboratory Assistant — PTI 2025",
+                subtitle: "PRAKTISI Sistem Informasi",
+                desc: "Facilitated practical lab sessions, assisted students in understanding foundational IT concepts, and supported academic instruction during laboratory activities.",
+              },
+              {
+                title: "Department Secretary — RELACS, INFORSA 2025",
+                subtitle: "Information System Association",
+                desc: "Handled departmental administration, documentation, and supported internal and external coordination.",
+              },
+              {
+                title: "Treasurer — INFORSA Mengabdi 2025",
+                subtitle: "University Organization",
+                desc: "Managed budgeting, monitored expenses, and prepared financial reports for the program.",
+              },
             ],
 
             projects: [
-                { title: "Stecu-OS", desc: "A conceptual operating system project focused on strengthening national cybersecurity infrastructure through system design and security planning." },
-                { title: "Aqua Safe Data Analysis", desc: "Conducted water quality data analysis using Google Colab and Tableau to identify patterns and generate data-driven insights." },
-                { title: "Digital Population Database", desc: "Designed and developed a population database system using ERD modeling and XAMPP for structured data management." },
-                { title: "Smart Green Tracker", desc: "Developed a Java GUI-based application to monitor waste management and support environmental awareness initiatives." },
-                { title: "Portfolio Website", desc: "Designed and built a responsive portfolio website using HTML, Bootstrap, and Vue." },
-                { title: "Preloved Inventory App", desc: "Developed a mobile application using Flutter to manage and record preloved item inventory efficiently." }
+              {
+                title: "Stecu-OS",
+                desc: "A conceptual OS project focused on strengthening national cybersecurity infrastructure through system design and security planning.",
+              },
+              {
+                title: "Aqua Safe Data Analysis",
+                desc: "Water quality data analysis using Google Colab and Tableau to identify patterns and generate data-driven insights.",
+              },
+              {
+                title: "Digital Population Database",
+                desc: "Population database system using ERD modeling and XAMPP for structured data management.",
+              },
+              {
+                title: "Smart Green Tracker",
+                desc: "Java GUI-based application to monitor waste management and support environmental awareness.",
+              },
+              {
+                title: "Portfolio Website",
+                desc: "Responsive portfolio website designed and built using HTML, Bootstrap, and Vue.js.",
+              },
+              {
+                title: "Preloved Inventory App",
+                desc: "Flutter mobile application to manage and record preloved item inventory efficiently.",
+              },
             ],
 
             certificates: [
-                { title: "Certificate 1", image: "images/dummy1.png" },
-                { title: "Certificate 2", image: "images/sekdept.png" },
-                { title: "Certificate 3", image: "images/dummy2.png" }
-            ]
-        }
-    },
-
-    methods: {
-        toggleGreeting() {
-            this.greetingVisible = !this.greetingVisible
+              { title: "Certificate 1", image: "images/dummy1.png" },
+              { title: "Certificate 2", image: "images/sekdept.png" },
+              { title: "Certificate 3", image: "images/dummy2.png" },
+            ],
+          };
         },
-        submitForm() {
-            this.lastSender = this.form.name
-            this.formSubmitted = true
-            this.form.name = ""
-            this.form.message = ""
-        }
-    }
-}).mount('#app')
-</script>
+        methods: {
+          toggleGreeting() {
+            this.greetingVisible = !this.greetingVisible;
+          },
+          submitForm() {
+            if (!this.form.name || !this.form.message) {
+              alert("Isi dulu nama dan pesan ya!");
+              return;
+            }
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
+            this.lastSender = this.form.name;
+            this.formSubmitted = true;
+            this.form.name = "";
+            this.form.message = "";
+            setTimeout(() => (this.formSubmitted = false), 6000);
+          },
+        },
+        mounted() {
+          // cursor glow
+          const glow = document.getElementById("cursorGlow");
+          document.addEventListener("mousemove", (e) => {
+            glow.style.left = e.clientX + "px";
+            glow.style.top = e.clientY + "px";
+          });
+          // navbar shrink on scroll
+          const nav = document.getElementById("mainNav");
+          window.addEventListener("scroll", () => {
+            nav.classList.toggle("nav-scrolled", window.scrollY > 60);
+          });
+          // animate skill bars on scroll
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((e) => {
+                if (e.isIntersecting) e.target.classList.add("animate-in");
+              });
+            },
+            { threshold: 0.1 },
+          );
+          document
+            .querySelectorAll(
+              ".skill-fill, .timeline-modern-item, .project-card, .cert-card-modern",
+            )
+            .forEach((el) => observer.observe(el));
+        },
+      }).mount("#app");
+    </script>
+  </body>
 </html>
